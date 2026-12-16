@@ -1,0 +1,21 @@
+{
+  "schema": "https://smo.example/smo/data/fm-alarm/alarm-data.schema.json",
+  "jobId": "3a8f5e21-9c47-4b0d-a1f2-6d7e8c9b0a12",
+  "transactionId": "a1d4c7f2-3b59-4e0a-8f66-0c2b9d1e7a34",
+  "generatedAt": "2026-12-14T11:36:07+05:30",
+  "notifications": [
+    {
+      "href": "/SubNetwork=DUMMY,ManagedElement=gnb99,NRCell=60",
+      "notificationId": 4711,
+      "notificationType": "notifyNewAlarm",
+      "eventTime": "2026-12-14T11:36:02+05:30",
+      "systemDN": "SubNetwork=DUMMY,ManagedElement=gnb99",
+      "alarmId": "gnb99-0007",
+      "alarmType": "COMMUNICATIONS_ALARM",
+      "probableCause": "LOSS_OF_SIGNAL",
+      "specificProblem": "GNB_AMF_INTERFACE_DOWN",
+      "perceivedSeverity": "MAJOR",
+      "additionalText": "NG interface to the AMF is down"
+    }
+  ]
+}

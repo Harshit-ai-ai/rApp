@@ -1,0 +1,17 @@
+{
+  "href": "SubNetwork=DUMMY,ManagedElement=gnb99,NRCellCU=60",
+  "notificationId": 101,
+  "notificationType": "notifyMOIAttributeValueChanges",
+  "eventTime": "2026-12-14T11:20:05+05:30",
+  "systemDN": "SubNetwork=SMO-RAN",
+  "sequenceNo": 7,
+  "subscriptionId": "sub-0001",
+  "attributeListValueChanges": [
+    {
+      "cioRsrpOffsetSsb": 3
+    },
+    {
+      "cioRsrpOffsetSsb": 0
+    }
+  ]
+}
