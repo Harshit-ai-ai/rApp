@@ -1,0 +1,35 @@
+{
+  "schema": "https://smo.example/smo/data/pm-kpi/counter-data.schema.json",
+  "jobId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "transactionId": "3f6c2a9e-8b1d-4c7e-9a52-1d0e7b4f6a21",
+  "generatedAt": "2026-12-14T13:00:05+05:30",
+  "rops": [
+    {
+      "startTime": "2026-12-14T12:00:00+05:30",
+      "endTime": "2026-12-14T12:15:00+05:30",
+      "managedElements": [
+        {
+          "managedElement": "gnb99",
+          "suspect": false,
+          "counterInfo": [
+            {
+              "objectInstance": "SubNetwork=DUMMY,ManagedElement=gnb99,NRCell=60",
+              "counters": [
+                {
+                  "counterType": "cell",
+                  "counterName": "RRC.ConnEstabAtt.Tot",
+                  "value": 1840
+                },
+                {
+                  "counterType": "cell",
+                  "counterName": "RRC.ConnEstabSucc.Tot",
+                  "value": 1822
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}		
