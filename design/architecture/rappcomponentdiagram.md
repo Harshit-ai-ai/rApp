@@ -8,6 +8,7 @@ flowchart TB
         APP -->|"Share managedElements and settings"| MGR["rapp_mgr"]
         APP -->|"Create worker_count threads and pass settings"| W["Worker pool"]
         APP -->|"Configure monitoring duration and thresholds"| MON["Monitoring Engine"]
+        APP -->|"Periodically check monitoring window expiry"| MON
 
         MGR -->|"Owns"| REG[("subscription_registry")]
 
@@ -17,73 +18,53 @@ flowchart TB
         MGR -->|"Cancel subscriptions"| CLIENT
 
         RX["r1_adapter"] -->|"Resolve callback key"| MGR
-        RX -->|"Enqueue identified report or config event"| Q[("Worker queue")]
+        RX -->|"Enqueue identified report or configuration event"| Q[("Worker queue")]
 
         Q -->|"Claim eligible report"| W
 
-        W --> DP["Data processor"]
+        subgraph DP["Data Processor"]
+            direction TB
+            PM["PM Data Processor"]
+            FM["FM Data Processor"]
+            CM["CM Data Processor"]
+        end
 
-        DP -->|"Performance measurements"| PM["PM Data Processor"]
-        DP -->|"Fault notifications"| FM["FM Data Processor"]
-        DP -->|"Configuration updates"| CM["CM Data Processor"]
+        W -->|"Dispatch report by data type"| DP
 
-        PM -->|"Store counters and calculated KPIs"| DB[("networkDB / cellDB")]
-        FM -->|"Store and update alarms"| DB
-        CM -->|"Update current configuration"| DB
+        DP <-->|"Store and retrieve network data"| DB[("networkDB / cellDB")]
 
-        DP -->|"Store-only route: persist record"| DB
+        DP -->|"Processed optimization input"| RE["rappEngine"]
 
-        DP -->|"Optimization route: prepared input"| REF["Refresh target configuration"]
+        RE -->|"1. Consume queued configuration changes for target"| Q
+        RE <-->|"2. Refresh target state and revalidate"| DP
 
-        Q -->|"Consume pending CM updates for target"| REF
-        DB -->|"Read latest configuration"| REF
+        RE -->|"3. Evaluate processed input and latest configuration"| MOD["Model"]
 
-        REF -->|"Prepared input and latest configuration"| MOD["model / rappEngine"]
+        MOD -->|"Recommendation"| ACT["actuator"]
 
-        MOD -->|"Use configured engine"| RULE["Predefined algorithm"]
-        MOD -->|"Use configured engine"| AI["AI inference engine"]
+        ACT -->|"Save previous configuration and baseline KPIs"| DP
 
-        RULE -->|"Recommendation"| ACT["actuator"]
-        AI -->|"Recommendation"| ACT
+        DP <-->|"Store and retrieve configuration changes"| HIST[("Configuration Change History")]
 
-        ACT -->|"1. Consume queued config changes for target"| Q
-        ACT -->|"2. Refresh target state and revalidate"| DB
+        ACT -->|"Apply approved configuration change"| CLIENT
 
-        ACT -->|"3. Save previous configuration and baseline KPIs"| HIST[("Configuration change history")]
+        ACT -->|"Start monitoring after confirmed configuration change"| MON
 
-        HIST -->|"Persist change record"| DB
+        DP -->|"Processed KPIs, alarms and configuration updates"| MON
 
-        ACT -->|"4. Write only if still applicable"| CLIENT
+        MON <-->|"Request and retrieve baseline KPIs and cell state"| DP
 
-        ACT -->|"5. Start monitoring after confirmed optimization change"| MON
+        MON -->|"Successful monitoring: commit configuration change"| DP
 
-        MON -->|"Create monitoring window for target"| MW["Monitoring Window"]
-
-        APP -->|"Schedule deadline checks"| MON
-
-        PM -->|"Performance KPIs"| MON
-        FM -->|"Active and cleared alarms"| MON
-        CM -->|"Configuration revision updates"| MON
-
-        DB -->|"Baseline KPIs and current cell state"| MON
-
-        MON -->|"Track duration and sample count"| MW
-
-        MON -->|"Successful monitoring: retain configuration"| DB
-
-        MON -->|"Insufficient samples: flag for review"| DB
-
-        MON -->|"External configuration change: stop old watch"| DB
+        DP -->|"Mark change as COMMITTED after successful monitoring"| HIST
 
         MON -->|"Performance degradation or relevant critical alarm"| RB["Rollback Engine"]
 
-        HIST -->|"Retrieve previous configuration"| RB
-
-        RB -->|"Check current configuration revision"| DB
+        RB <-->|"Request previous configuration and current revision"| DP
 
         RB -->|"Request guarded restoration"| ACT
 
-        RB -->|"Record rollback result"| DB
+        RB -->|"Record rollback result"| DP
 
     end
 
@@ -92,7 +73,10 @@ flowchart TB
 
     classDef blue fill:#102440,stroke:#60a5fa,color:#dbeafe
 
-    class CFG,APP,MGR,REG,CLIENT,RX,Q,W,DP,DB,MOD,RULE,AI,ACT,SMO blue
-    class PM,FM,CM,REF,MON,MW,RB,HIST blue
+    class CFG,APP,MGR,REG,CLIENT,RX,Q,W,DB,RE,MOD,ACT,SMO blue
+    class PM,FM,CM,MON,RB,HIST blue
 
     style RAP fill:#0b1628,stroke:#60a5fa,color:#dbeafe
+    style DP fill:#0d1d35,stroke:#60a5fa,color:#dbeafe,stroke-width:2px
+    style MOD fill:#102440,stroke:#60a5fa,color:#dbeafe,stroke-width:2px
+    style MON fill:#102440,stroke:#60a5fa,color:#dbeafe,stroke-width:2px
