@@ -1,15 +1,76 @@
-# Contains system configurations
-
-# Basic rApp configurations
-packageId=550e8400-e29b-41d4-a716-446655440000
-rAppInstanceId=8f14e45f-ea3b-4c92-a7d1-6f8b2e9c4a10
-RAPP_NAME="my-test-rapp"
-
-# Data Records config from DME
-PM_DATA_TYPE="ORAN:RanOamPmData:1.0.0"
-PAGE=500
-
-# Thread Configurations
-NUM_DATA_PROCSSING_THREADS=1
-
-
+{
+  "systemConfiguration": {
+    "rAppConfiguration": {
+      "packageId": "550e8400-e29b-41d4-a716-446655440000",
+      "rAppInstanceId": "8f14e45f-ea3b-4c92-a7d1-6f8b2e9c4a10",
+      "rAppName": "my-test-rapp"
+    },
+    "dataRecordsConfiguration": {
+      "pageSize": 500
+    },
+    "threadConfiguration": {
+      "numberOfWorkerThreads": 3
+    },
+    "networkConfiguration": {
+      "subNetwork": "SMO-RAN",
+      "managedElement": [
+        "gnb-xx"
+      ],
+      "cells": []
+    },
+    "pmDataSubscription": {
+      "enabled": true,
+      "dataType": "ORAN:RanOamPmData:1.0.0",
+      "schema": {
+        "url": "https://smo.example/smo/data/pm-kpi/counter-data.schema.json"
+      },
+      "counter_names": [
+        "RRC.ConnEstabAtt.Tot",
+        "RRC.ConnEstabSucc.Tot"
+      ],
+      "granularityPeriod": "900",
+      "reportingPeriod": "900",
+      "stopTime": "",
+      "deliveryMode": "CONTINUOUS",
+      "callback": {
+        "api": "on_pm_data",
+        "uri": ""
+      }
+    },
+    "fmDataSubscription": {
+      "enabled": true,
+      "schema": {
+        "url": "https://smo.example/smo/data/fm-alarm/alarm-data.schema.json"
+      },
+      "alarm_names": [
+        "GNB_AMF_INTF_DOWN",
+        "COM_ALARM_AMF_COMM_DOWN",
+        "GNB_AMF_INTERFACE_DOWN"
+      ],
+      "perceivedSeverity": [
+        "CRITICAL",
+        "MAJOR"
+      ],
+      "callback": {
+        "api": "on_fm_data",
+        "uri": ""
+      }
+    },
+    "cmDataSubscription": {
+      "enabled": true,
+      "scope": "BASE_SUBTREE",
+      "notificationType": "notifyMOIAttributeValueChanges",
+      "callback": {
+        "api": "on_cm_data",
+        "uri": ""
+      }
+    },
+    "monitoring": {
+      "windowSeconds": 3600,
+      "minSamples": 3,
+      "dropPercentagePoints": 10,
+      "baselineMaxAgeSeconds": 1800,
+      "initialOffset": 0
+    }
+  }
+}
