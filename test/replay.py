@@ -12,8 +12,5 @@ if __name__ == "__main__":
         with urlopen(request, timeout=10) as response:
             result = json.load(response)
         print(f"{kind.upper()}: {result['items_processed']} items processed")
-<<<<<<< HEAD
-=======
         for prediction in result["predictions"]:
             print(prediction["target"], prediction["load"], prediction["score"])
->>>>>>> e19bf14 (rapp skeleton including model)
