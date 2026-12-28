@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from datetime import datetime
 from .engines import PARAM
 
@@ -43,3 +44,12 @@ class CM:
         values = [int(v[PARAM]) for v in report["attributeListValueChanges"] if PARAM in v]
         if values:
             yield cell(report["href"]), stamp(report["eventTime"]), (int(report["sequenceNo"]), values[-1])
+=======
+"""Compatibility imports for the original module."""
+from .pm import PM
+from .fm import FM
+from .cm import CM
+from .identifiers import cell, stamp
+
+__all__ = ["PM", "FM", "CM", "cell", "stamp"]
+>>>>>>> e19bf14 (rapp skeleton including model)

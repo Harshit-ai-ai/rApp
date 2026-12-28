@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Single-writer state. All operations run on the ordered state executor."""
 from dataclasses import dataclass, field, asdict
 from time import time
@@ -154,3 +155,13 @@ class MonitoringEngine:
         self.rollback.rollback(window, reason)
         if window.status == "ROLLED_BACK":
             self.changed_at[window.target] = self.clock()
+=======
+"""Compatibility imports for the original module."""
+from .actuator import Actuator
+from .identifiers import PARAM
+from .monitoring import MonitoringEngine
+from .rollback import RollbackEngine
+from .window import MonitoringWindow
+
+__all__ = ["Actuator", "PARAM", "MonitoringEngine", "RollbackEngine", "MonitoringWindow"]
+>>>>>>> e19bf14 (rapp skeleton including model)
