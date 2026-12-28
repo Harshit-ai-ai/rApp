@@ -1,9 +1,6 @@
 {
   "systemConfiguration": {
-<<<<<<< HEAD
-=======
     "validateTransactions": true,
->>>>>>> e19bf14 (rapp skeleton including model)
     "rAppConfiguration": {
       "packageId": "550e8400-e29b-41d4-a716-446655440000",
       "rAppInstanceId": "8f14e45f-ea3b-4c92-a7d1-6f8b2e9c4a10",
@@ -16,13 +13,6 @@
       "numberOfWorkerThreads": 3
     },
     "networkConfiguration": {
-<<<<<<< HEAD
-      "subNetwork": "SMO-RAN",
-      "managedElement": [
-        "gnb-xx"
-      ],
-      "cells": []
-=======
       "subNetwork": "DUMMY",
       "managedElement": [
         "gnb99"
@@ -32,7 +22,6 @@
         "SubNetwork=DUMMY,ManagedElement=gnb99,NRCell=61",
         "SubNetwork=DUMMY,ManagedElement=gnb99,NRCell=62"
       ]
->>>>>>> e19bf14 (rapp skeleton including model)
     },
     "pmDataSubscription": {
       "enabled": true,
@@ -42,9 +31,6 @@
       },
       "counter_names": [
         "RRC.ConnEstabAtt.Tot",
-<<<<<<< HEAD
-        "RRC.ConnEstabSucc.Tot"
-=======
         "RRC.ConnEstabSucc.Tot",
         "DL.PRB.UtilPct",
         "UL.PRB.UtilPct",
@@ -64,7 +50,6 @@
         "CQI.Mean",
         "SINR.MeanDb",
         "RSRP.MeanDbm"
->>>>>>> e19bf14 (rapp skeleton including model)
       ],
       "granularityPeriod": "900",
       "reportingPeriod": "900",
@@ -109,13 +94,7 @@
       "dropPercentagePoints": 10,
       "baselineMaxAgeSeconds": 1800,
       "initialOffset": 0
-<<<<<<< HEAD
-    }
-  }
-}
-=======
     },
     "rejectRepeatedJobId": true
   }
 }
->>>>>>> e19bf14 (rapp skeleton including model)
