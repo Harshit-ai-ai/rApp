@@ -1,0 +1,44 @@
+@startuml
+
+title Per-cell Routing Inside Ordered Processing
+
+participant "DataProcessor" as D
+participant "MonitoringEngine" as E
+participant "Model" as M
+participant "RollbackEngine" as R
+
+loop Each valid event
+
+    D -> E: Check target window and update state
+
+    alt Monitoring mode
+
+        E -> E: Evaluate PM, FM or CM
+
+        opt Failure and unchanged revision
+
+            E -> R: Request guarded restoration
+
+        end
+
+    else Inference mode and complete PM row
+
+        D -> D: Collect 20 counters for this cell
+
+    else FM, CM or incomplete PM
+
+        D -> D: Keep event without prediction
+
+    end
+
+end
+
+opt Eligible PM rows
+
+    D -> M: POST /model/predict batch
+
+    M --> D: One simulated prediction per cell and interval
+
+end
+
+@enduml
