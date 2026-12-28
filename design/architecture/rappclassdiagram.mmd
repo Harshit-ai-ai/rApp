@@ -1,3 +1,4 @@
+```mermaid
 classDiagram
 direction TB
 class ReportReceiver {
@@ -77,5 +78,6 @@ SubscriptionManager --> R1Client : calls SMO
 AlgorithmEngine ..|> DecisionEngine : implements
 ModelEngine ..|> DecisionEngine : implements
 OptimizationService --> DecisionEngine : requests recommendation
+```
 OptimizationService --> ConfigurationController : checks and applies
 ConfigurationController --> R1Client : reads or writes
