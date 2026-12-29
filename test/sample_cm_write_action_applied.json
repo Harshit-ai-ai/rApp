@@ -1,0 +1,12 @@
+{
+  "actionId": "9d2e6a41-7f3b-4c58-a0d1-3e5b8c7f1a26",
+  "status": "APPLIED",
+  "eventTime": "2026-12-14T11:22:40+05:30",
+  "results": [
+    {
+      "objectInstance": "SubNetwork=SMO-RAN,ManagedElement=gnb-99,GNBCUCPFunction=1,NRCell=60",
+      "attribute": "cioRsrpOffsetSsb",
+      "status": "APPLIED"
+    }
+  ]
+}
