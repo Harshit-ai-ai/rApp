@@ -1,0 +1,127 @@
+{
+  "SubNetwork=SMO-RAN": {
+    "id": "SMO-RAN",
+    "objectClass": "SubNetwork",
+    "attributes": {
+      "userLabel": "SMO RAN Network"
+    },
+    "children": {
+      "ManagedElement=gnb-9": {
+        "id": "gnb-9",
+        "objectClass": "ManagedElement",
+        "attributes": {
+          "managedElementType": "GNB"
+        },
+        "children": {
+          "GNBCUCPFunction=1": {
+            "id": "1",
+            "objectClass": "GNBCUCPFunction",
+            "attributes": {
+              "administrativeState": "UNLOCKED"
+            },
+            "children": {
+              "NRCellCU=60": {
+                "id": "60",
+                "objectClass": "NRCellCU",
+                "attributes": {
+                  "administrativeState": "UNLOCKED",
+                  "cellLocalId": 60,
+                  "pci": 100,
+                  "arfcn": 640000
+                },
+                "children": {
+                  "NRIntraNBRCell=61": {
+                    "id": "61",
+                    "objectClass": "NRIntraNBRCell",
+                    "attributes": {
+                      "cioRsrpOffsetSsb": 2,
+                      "cioRsrqOffsetSsb": 1
+                    }
+                  }
+                }
+              },
+              "NRCellCU=61": {
+                "id": "61",
+                "objectClass": "NRCellCU",
+                "attributes": {
+                  "administrativeState": "UNLOCKED",
+                  "cellLocalId": 61,
+                  "pci": 101,
+                  "arfcn": 640000
+                }
+              }
+            }
+          },
+          "GNBCUUPFunction=1": {
+            "id": "1",
+            "objectClass": "GNBCUUPFunction",
+            "attributes": {
+              "administrativeState": "UNLOCKED"
+            },
+            "children": {}
+          },
+          "GNBDUFunction=1": {
+            "id": "1",
+            "objectClass": "GNBDUFunction",
+            "attributes": {
+              "administrativeState": "UNLOCKED"
+            },
+            "children": {
+              "NRCellDU=60": {
+                "id": "60",
+                "objectClass": "NRCellDU",
+                "attributes": {
+                  "administrativeState": "UNLOCKED",
+                  "cellReservedForOperatorUse": "NOT_RESERVED",
+                  "pci": 100
+                }
+              },
+              "NRCellDU=61": {
+                "id": "61",
+                "objectClass": "NRCellDU",
+                "attributes": {
+                  "administrativeState": "UNLOCKED",
+                  "cellReservedForOperatorUse": "NOT_RESERVED",
+                  "pci": 101
+                }
+              }
+            }
+          }
+        }
+      },
+      "ManagedElement=gnb-10": {
+        "id": "gnb-10",
+        "objectClass": "ManagedElement",
+        "attributes": {
+          "managedElementType": "GNB"
+        },
+        "children": {
+          "GNBCUCPFunction=1": {
+            "id": "1",
+            "objectClass": "GNBCUCPFunction",
+            "attributes": {
+              "administrativeState": "UNLOCKED"
+            },
+            "children": {
+              "NRCellCU=70": {
+                "id": "70",
+                "objectClass": "NRCellCU",
+                "attributes": {
+                  "administrativeState": "LOCKED",
+                  "pci": 110,
+                  "arfcn": 640000
+                }
+              }
+            }
+          },
+          "GNBCUUPFunction=1": {
+            "id": "1",
+            "objectClass": "GNBCUUPFunction",
+            "attributes": {},
+            "children": {}
+          }
+        }
+      }
+    }
+  }
+}
