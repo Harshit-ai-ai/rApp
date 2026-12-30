@@ -63,8 +63,9 @@ df = pm.get_dataframe()
 print(df)
 result = df[
     (df["GNB"] == "gnb99") &
-    (df["Cell"] == 60) &
+    (df["Cell"] == "60") &
     (df["Timestamp"] == "12:00")
 ]
 
-print(result)
+print(result["RRC.ConnEstabAtt.Tot"].values[0])
+print(result["RRC.ConnEstabSucc.Tot"].values)

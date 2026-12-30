@@ -148,7 +148,14 @@ class CM:
             "mcc": "311",
             "mnc": "41",
             "administrativeState": "UNLOCKED",
-            "cellReservedForOperatorUse": "NOT_RESERVED"
+            "cellReservedForOperatorUse": "NOT_RESERVED",
+            "param1": "one",
+            "param2": "two",
+            "param3": "three",
+            "param4": "four",
+            "param5": "five",
+            "param6": "six",
+            "param7": "seven"
         }
 
         return response
