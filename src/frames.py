@@ -1,31 +1,30 @@
-"""Convert the mock JSON to tabular records inside a parsing worker."""
+"""Build empty tables once at startup. Each report owns a separate copy."""
 import pandas as pd
-from .identifiers import cell
+
+PM_META = ("target", "startTime", "endTime", "suspect")
+FM_COLUMNS = ("href", "notificationId", "notificationType", "eventTime", "systemDN",
+              "alarmId", "alarmType", "probableCause", "specificProblem",
+              "perceivedSeverity", "additionalText")
+CM_COLUMNS = ("target", "eventTime", "sequenceNo", "parameter", "value")
 
 
 class FrameBuilder:
-    @staticmethod
-    def build(kind, payload):
-        rows = []
-        if kind == "pm":
-            for period in payload["rops"]:
-                for element in period["managedElements"]:
-                    for obj in element["counterInfo"]:
-                        row = dict(target=cell(obj["objectInstance"]), startTime=period["startTime"],
-                                   endTime=period["endTime"], suspect=element.get("suspect", False))
-                        for counter in obj["counters"]:
-                            name = counter["counterName"]
-                            if name in row:
-                                raise ValueError("Repeated or reserved PM column")
-                            row[name] = counter["value"]
-                        rows.append(row)
-        elif kind == "fm":
-            rows = payload["notifications"]
-        else:
-            rows = [dict(target=cell(payload["href"]), eventTime=payload["eventTime"],
-                         sequenceNo=payload["sequenceNo"], parameter=k, value=v)
-                    for change in payload["attributeListValueChanges"] for k, v in change.items()]
-        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
-            raise ValueError("Expected a list of records")
-        frame = pd.DataFrame(rows, dtype=object)
-        return frame.where(frame.notna(), None)
+    def __init__(self, cfg):
+        names = cfg["pmDataSubscription"]["counter_names"]
+        if not isinstance(names, list) or not all(isinstance(n, str) and n.strip() for n in names):
+            raise ValueError("Expected a list of PM counter names")
+        columns = PM_META + tuple(names)
+        if len(set(columns)) != len(columns):
+            raise ValueError("Repeated or reserved PM column in configuration")
+        self.templates = {
+            kind: pd.DataFrame(columns=cols, dtype=object)
+            for kind, cols in (("pm", columns), ("fm", FM_COLUMNS), ("cm", CM_COLUMNS))
+        }
+
+    def empty(self, kind):
+        # New indexes and data for every worker, even for simultaneous PM reports.
+        return pd.DataFrame(columns=self.templates[kind].columns.tolist(), dtype=object)
+
+
+def append_row(frame, row):
+    frame.loc[len(frame)] = pd.Series(row, index=frame.columns, dtype=object).where(lambda s: s.notna(), None)

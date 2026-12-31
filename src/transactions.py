@@ -1,3 +1,5 @@
+import logging
+from .logger import log
 from threading import Lock
 from uuid import UUID
 
@@ -33,10 +35,13 @@ class TransactionRegistry:
                 raise DuplicateTransaction("Duplicate " + ", ".join(sorted(k[0] for k in conflicts)))
             self._seen.update(keys)
 
+        log("delivery.accepted", job=job, checks=len(keys))
+
         def release_on_failure(future):
             if future.cancelled() or future.exception() is not None:
                 with self._lock:
                     self._seen.difference_update(keys)
+                log("delivery.released", logging.WARNING, job=job)
 
         try:
             task = submit(kind, payload)

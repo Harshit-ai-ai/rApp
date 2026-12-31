@@ -1,5 +1,6 @@
 class RollbackEngine:
-    def __init__(self, actuator):
+    def __init__(self, actuator, actions):
+        self.actions = actions
         self.actuator = actuator
 
     def rollback(self, window, reason):
@@ -8,6 +9,6 @@ class RollbackEngine:
             window.status = "SUPERSEDED"
             window.reason = "Newer configuration preserved"
             return
-        actual = self.actuator.write(window.target, expected, window.previous)
-        window.status = "ROLLED_BACK" if actual == (window.previous, window.revision + 1) else "RESTORE_FAILED"
+        self.actions.submit(window.target, expected, window.previous, window.baseline, reason, window)
+        window.status = "ROLLBACK_PENDING"
         window.reason = reason

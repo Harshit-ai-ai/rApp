@@ -45,6 +45,8 @@ def scenario(mode):
         send(client, "pm", now-1)
         response = client.post("/changes", json=dict(target=TARGET, offset=3, expected_revision=0))
         response.raise_for_status()
+        from .action_demo import outcome
+        client.post("/callbacks/action", json=outcome(response.json())).raise_for_status()
         if mode in ("fm", "cm"):
             now += 10
             send(client, mode, now)
@@ -52,6 +54,9 @@ def scenario(mode):
             for _ in range(3):
                 now += 900
                 send(client, "pm", now, 98 if mode == "healthy" else 70)
+        for record in client.get("/actions").json().values():
+            if record["status"] == "PENDING_APPROVAL":
+                client.post("/callbacks/action", json=outcome(record)).raise_for_status()
         now += 3600
         result = client.get("/state", params={"target": TARGET}).json()
         return result["changes"][0]["status"], result["cioRsrpOffsetSsb"]

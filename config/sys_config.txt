@@ -83,11 +83,6 @@
       "enabled": true,
       "scope": "BASE_SUBTREE",
       "notificationType": "notifyMOIAttributeValueChanges",
-      "config_param_name": [
-        "cioRsrpOffsetSsb",
-        "administrativeState",
-        "cellBarred"
-     ],
       "callback": {
         "api": "on_cm_data",
         "uri": ""

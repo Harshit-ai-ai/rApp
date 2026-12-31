@@ -58,6 +58,8 @@ class Pipeline(TestCase):
                 return client.post("/callbacks/pm", json=report).json()
             self.assertEqual(len(deliver()["predictions"]), 3)
             client.post("/changes", json=dict(target=TARGET, offset=3, expected_revision=0)).raise_for_status()
+            from .action_demo import outcome
+            client.post("/callbacks/action", json=outcome(next(iter(client.get("/actions").json().values())))).raise_for_status()
             now += 900
             result = deliver()
             self.assertEqual(result["modes"][TARGET], "MONITORING")

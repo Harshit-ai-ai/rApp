@@ -1,17 +1,13 @@
 """Local deterministic test endpoint. No training or configuration writes."""
+import logging
+from .logger import log
 import asyncio
 import math
 import httpx
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-COUNTERS = (
-    "RRC.ConnEstabAtt.Tot", "RRC.ConnEstabSucc.Tot",
-    "DL.PRB.UtilPct", "UL.PRB.UtilPct", "Users.Active", "Users.Connected",
-    "DL.ThroughputMbps", "UL.ThroughputMbps", "LatencyMs", "PacketLossPct",
-    "HO.Attempts", "HO.Successes", "RRC.Drops", "DL.VolumeMB", "UL.VolumeMB",
-    "DL.Retransmissions", "UL.Retransmissions", "CQI.Mean", "SINR.MeanDb", "RSRP.MeanDbm"
-)
+from .counters import COUNTERS
 
 
 class Features(BaseModel):
@@ -25,6 +21,7 @@ model_api = FastAPI()
 
 @model_api.post("/predict")
 async def predict(rows: list[Features]):
+    log("model.request", rows=len(rows))
     predictions = []
     for row in rows:
         c = row.counters
@@ -36,6 +33,8 @@ async def predict(rows: list[Features]):
         score = round(0.6 * dl + 0.4 * ul, 2)
         predictions.append(dict(target=row.target, endTime=row.endTime, score=score,
                                 load="HIGH" if score >= 80 else "MEDIUM" if score >= 50 else "LOW"))
+    for prediction in predictions:
+        log("model.prediction", **prediction)
     return predictions
 
 

@@ -1,9 +1,8 @@
 class ReportCommitter:
     """Store raw and parsed data together after ordered routing."""
-    def __init__(self, engine, registry, processor):
-        self.engine = engine
+    def __init__(self, router, registry):
+        self.router = router
         self.registry = registry
-        self.processor = processor
 
     def commit(self, kind, future):
         payload, frame, events = future.result()
@@ -15,7 +14,7 @@ class ReportCommitter:
             items = payload["notifications"]
         else:
             items = payload["attributeListValueChanges"]
-        modes, predictions = self.processor.route(self.engine, kind, events, rows)
+        modes, predictions = self.router.route(kind, events, rows)
         result = dict(type=kind, items_processed=len(items), items=items,
                       events_parsed=len(events), modes=modes, predictions=predictions,
                       frame_shape=list(frame.shape))

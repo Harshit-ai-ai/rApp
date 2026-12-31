@@ -1,3 +1,5 @@
+from .action_demo import outcome
+from src.action_registry import Outcome
 import unittest
 from src.main import read_config
 from src.engines import MonitoringEngine
@@ -10,11 +12,12 @@ class Tests(unittest.TestCase):
         self.e = MonitoringEngine(read_config()["monitoring"], lambda: self.now)
         self.e.observe("pm", "A", 99, (1, 99))
         self.e.apply("A", 3, 0)
+        self.e.outcome(Outcome(**outcome(list(self.e.actions.records.values())[-1])))
         self.now = 150
 
     def test_http(self):
         for mode, expected in {"pm": ("ROLLED_BACK", 0), "fm": ("ROLLED_BACK", 0),
-                               "healthy": ("RETAINED", 3), "cm": ("SUPERSEDED", 7),
+                               "healthy": ("COMMITTED", 3), "cm": ("SUPERSEDED", 7),
                                "missing": ("INCONCLUSIVE", 3)}.items():
             with self.subTest(mode=mode):
                 self.assertEqual(scenario(mode), expected)
@@ -38,6 +41,8 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.e.apply("B", 4, 5)
         self.e.apply("B", 4, 0)
+        self.e.outcome(Outcome(**outcome(list(self.e.actions.records.values())[-1])))
         self.e.observe("fm", "A", 149, ("x", True))
+        self.e.outcome(Outcome(**outcome(list(self.e.actions.records.values())[-1])))
         self.assertEqual(self.e.windows["B"].status, "ACTIVE")
         self.assertEqual(self.e.windows["A"].status, "ROLLED_BACK")
