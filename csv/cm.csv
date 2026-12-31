@@ -1,0 +1,3 @@
+target,eventTime,sequenceNo,parameter,value
+"SubNetwork=DUMMY,ManagedElement=gnb99,NRCell=60",2026-12-14T11:20:05+05:30,7,cioRsrpOffsetSsb,3
+"SubNetwork=DUMMY,ManagedElement=gnb99,NRCell=60",2026-12-14T11:20:05+05:30,7,cioRsrpOffsetSsb,0

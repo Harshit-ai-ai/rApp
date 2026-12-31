@@ -61,6 +61,19 @@
       }
     },
     "fmDataSubscription": {
+      "columns": [
+        "href",
+        "notificationId",
+        "notificationType",
+        "eventTime",
+        "systemDN",
+        "alarmId",
+        "alarmType",
+        "probableCause",
+        "specificProblem",
+        "perceivedSeverity",
+        "additionalText"
+      ],
       "enabled": true,
       "schema": {
         "url": "https://smo.example/smo/data/fm-alarm/alarm-data.schema.json"
@@ -80,6 +93,13 @@
       }
     },
     "cmDataSubscription": {
+      "columns": [
+        "target",
+        "eventTime",
+        "sequenceNo",
+        "parameter",
+        "value"
+      ],
       "enabled": true,
       "scope": "BASE_SUBTREE",
       "notificationType": "notifyMOIAttributeValueChanges",

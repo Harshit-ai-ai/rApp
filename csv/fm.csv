@@ -1,0 +1,2 @@
+href,notificationId,notificationType,eventTime,systemDN,alarmId,alarmType,probableCause,specificProblem,perceivedSeverity,additionalText
+"/SubNetwork=DUMMY,ManagedElement=gnb99,NRCell=60",4711,notifyNewAlarm,2026-12-14T11:36:02+05:30,"SubNetwork=DUMMY,ManagedElement=gnb99",gnb99-0007,COMMUNICATIONS_ALARM,LOSS_OF_SIGNAL,GNB_AMF_INTERFACE_DOWN,MAJOR,NG interface to the AMF is down

@@ -1,3 +1,5 @@
+from .csv_store import save_frame
+
 class ReportCommitter:
     """Store raw and parsed data together after ordered routing."""
     def __init__(self, router, registry):
@@ -18,5 +20,6 @@ class ReportCommitter:
         result = dict(type=kind, items_processed=len(items), items=items,
                       events_parsed=len(events), modes=modes, predictions=predictions,
                       frame_shape=list(frame.shape))
+        result["csv_saved"] = save_frame(kind, frame)
         self.registry.store(kind, payload, rows, events, result)
         return result
