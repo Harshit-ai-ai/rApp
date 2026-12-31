@@ -9,7 +9,7 @@ class MockFM:
         object_instances: List[str],
         perceived_severity: List[str],
         alarm_names: List[str],
-        on_records: Callable
+        on_records: Callable[[str, str], None]
     ) -> {}:
         """
         Args:
@@ -18,27 +18,20 @@ class MockFM:
             alarm_names: List of alarm names to filter.
             on_records: Callback function invoked when alarm records are received.
         Returns:
-            {
-                "dataJobId": str,       # Unique identifier assigned to the PM data job.
-                "status": str,           # Current job status (e.g., ACTIVE).
-                "createdAt": str         # Job creation timestamp in ISO 8601 format.
-            }
+            dataJobId       # Unique identifier assigned to the FM data job.
         """
-        return {"dataJobId": FM_JOB_ID,
-                "status": "ACTIVE", "createdAt": datetime.now().astimezone().isoformat()}
+        return FM_JOB_ID
 
     
     def delete_job(
         self,
-        alarm_job: str
+        data_job_id: str
     ) -> {}:
         """
         Args:
-            alarm_job: str
+            data_job_id: str
         Returns:
-            {
-                # None
-            }
+            None
         """
         return None
 
@@ -54,22 +47,27 @@ class MockFM:
             perceived_severity: List of alarm severity levels to filter(e.g., CRITICAL, MAJOR, MINOR, WARNING).
         Returns:
             {
-                # Return alarm records response
+                dict[str, dict]
             }
         """
         response = {
-            "numOfAlarmRecords": 1,
-            "lastModification": "2026-12-14T11:36:02+05:30",
-            "alarmRecords": {
-                "gnb-9-0007": {
-                    "objectInstance": object_instances[0],
-                    "notificationId": 4711,
-                    "alarmRaisedTime": "2026-12-14T11:36:02+05:30",
-                    "alarmType": "COMMUNICATIONS_ALARM",
-                    "probableCause": "LOSS_OF_SIGNAL",
-                    "specificProblem": "GNB_AMF_INTF_DOWN",
-                    "perceivedSeverity": "MAJOR"
-                }
+            "gnb-98-5418": {
+                "objectInstance": object_instances[0],
+                "notificationId": 4711,
+                "alarmRaisedTime": "2026-12-14T11:36:02+05:30",
+                "alarmType": "COMMUNICATIONS_ALARM",
+                "probableCause": "LOSS_OF_SIGNAL",
+                "specificProblem": "GNB_AMF_INTF_DOWN",
+                "perceivedSeverity": "MAJOR"
+            },
+            "gnb-99-5418": {
+                "objectInstance": object_instances[0],
+                "notificationId": 4711,
+                "alarmRaisedTime": "2026-12-14T11:36:02+05:30",
+                "alarmType": "COMMUNICATIONS_ALARM",
+                "probableCause": "LOSS_OF_SIGNAL",
+                "specificProblem": "GNB_AMF_INTF_DOWN",
+                "perceivedSeverity": "MAJOR"
             }
         }
         return response

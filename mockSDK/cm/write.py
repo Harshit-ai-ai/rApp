@@ -8,13 +8,14 @@ class MockCmeTarget:
         self,
         changes: list,
         rationale: str,
-        on_outcome: Callable
+        on_outcome: Callable[[str, str, str, str], None]
     ) -> str:
         """
         Submit a configuration change action.
 
         Args:
             changes (list): List of configuration changes.
+            e.g. [("SubNetwork=SMO-RAN,ManagedElement=gnb-9,GNBCUCPFunction=1,NRCellCU=60,MeasEmbb=1", "a3OffsetRsrp", 4]
             rationale (str): Reason for requesting the changes.
             on_outcome (callable, optional): Callback function
                 to handle the action outcome.
@@ -23,12 +24,6 @@ class MockCmeTarget:
             str: Generated action ID.
         """
 
-        # Prepare the request body
-        response = {
-            "actionId": ACTION_ID,
-            "status": "PENDING_APPROVAL",
-            "acceptedAt": datetime.now().astimezone().isoformat()
-        }
-        return response
+        return ACTION_ID
 
 write = MockCmeTarget()

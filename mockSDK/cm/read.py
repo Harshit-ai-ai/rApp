@@ -6,7 +6,7 @@ from typing import Optional, List, Dict, Any, Callable
 CM_SUB_ID="sub-0001"
 
 class MockCME:
-    def __init__(self, db_file="./test/mockSDK/cm/mockCMDatabase.json"):
+    def __init__(self, db_file="./mockSDK/cm/mockCMDatabase.json"):
         with open(db_file, "r") as f:
             self.database = json.load(f)
 
@@ -52,39 +52,35 @@ class MockCME:
 
     def subscribe(
         self,
-        sub_network: str,
-        notification_type: List[str],
-        scope: str,
-        callback_uri: Callable
+        parent_dn: str,
+        handler: Callable[[str,str],None],
+        notification_type: Optional[List[str]] = None,
+        scope: Optional[str] = None,
+        filter: Optional[dict] = None
     ) -> {}:
         """
         Args:
             sub_network: Netwrok name
+            handler: Callback function invoked when CM notifications
             notification_types: List of notification types to subscribe to.
             scope: Managed object scope for which CM notifications
-            callback_uri: Callback function invoked when CM notifications
+            filter: {'administrativeState': 'UNLOCKED'}
 
         Returns:
-            {
-                "subscriptionId": str,
-                "parentDn": str,
-                "scopeType": str,
-                "notificationTypes": List[str]
-            }
+            subscriptionId
         """
-        return {"subscriptionId": CM_SUB_ID, "parentDn": sub_network,
-                "scopeType": scope, "notification_type": notification_type}
+        return CM_SUB_ID
 
     def unsubscribe(
         self,
-        sub_id: str,
+        subscription_id: str,
     ) -> {}:
         """
         Args:
             sub_id: str
 
         Returns:
-                None
+            None
         """
         return None
 
